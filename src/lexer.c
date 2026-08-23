@@ -23,6 +23,7 @@ static char peek_next(Lexer* lexer) {
     return lexer->current[1];
 }
 
+#if 0
 static bool match(Lexer* lexer, char expected) {
     if (is_at_end(lexer)) return false;
     if (*lexer->current != expected) return false;
@@ -30,6 +31,7 @@ static bool match(Lexer* lexer, char expected) {
     lexer->column++;
     return true;
 }
+#endif
 
 static Token make_token(Lexer* lexer, TokenType type) {
     Token token;
