@@ -103,8 +103,11 @@ static Token string(Lexer* lexer) {
             lexer->column = 0;
         } else if (peek(lexer) == '\\') {
             // skip the escaped character so we don't accidentally close the string
-            // if it's a quote \"
             advance(lexer);
+            if (peek(lexer) == '\n') {
+                lexer->line++;
+                lexer->column = 0;
+            }
         }
         advance(lexer);
     }
@@ -204,7 +207,11 @@ Token pxcf_lexer_next_token(Lexer* lexer) {
         case ']': return make_token(lexer, TOKEN_RBRACKET);
         case ':': return make_token(lexer, TOKEN_COLON);
         case ',': return make_token(lexer, TOKEN_COMMA);
-        case '-': return number(lexer);
+        case '-':
+            if (!is_digit(peek(lexer))) {
+                return error_token(lexer, "Expected digit after '-'.");
+            }
+            return number(lexer);
         case '"': return string(lexer);
     }
 
